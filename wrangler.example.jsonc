@@ -1,0 +1,18 @@
+{
+  "name": "tower-bridge",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-09-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "REPLACE_WITH_YOUR_KV_NAMESPACE_ID" }],
+  "durable_objects": { "bindings": [{ "name": "AUTH_GUARD", "class_name": "AuthGuard" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AuthGuard"] }],
+  "vars": {
+    "ALLOWED_REDIRECT_HOSTS": "claude.ai,claude.com",
+    // Add only your own mailbox entries to your local copy.
+    // Example: {"id":"work","label":"Work","system":"work","user":"owner@example.com","host":"imap.example.com","port":993}
+    "ACCOUNTS": []
+  }
+  // Secrets: OAUTH_PASSPHRASE, IMAP_PASS_<UPPERCASE_ID>, optional TOKEN_EPOCH.
+}
